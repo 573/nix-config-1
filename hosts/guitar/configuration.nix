@@ -51,17 +51,20 @@
 
     Use \e[0;31mnmap -vv -n -p- -sV routeraddress/24 -open\e[0m to find other hosts
 
-    You have two possibilities building the system flake.
+    You have many possibilities building the system flake.
     First, \e[0;32mnix build .#nixosConfigurations.guitar.config.system.build.toplevel -L --keep-going -vvv --show-trace --json\e[0m
     and then \e[0;32msudo ./result/activate\e[0m and \e[0;32msudo ./result/bin/switch-to-configuration switch\e[0m
     Second, \e[0;32mnixos-rebuild switch --use-remote-sudo --max-jobs 0 --flake .#guitar\e[0m
     You may also look inside ./files/apps/setup.sh to see.
+    Third, ...
 
-    Copy to ~/.ssh/my-nixbuild-key the my-nixbuild-key (chmod 0600) to have eu.nixbuild.net access
+    See \e[0;32mhttps://i3wm.org/docs/refcard.html\e[0m for i3 keybinds:
+    On \o modkey is bound to Win-Key, important keys are:
+    - mod e
+    - mod b
+    - mod q
 
-    See \e[0;32mhttps://i3wm.org/docs/refcard.html\e[0m for i3 keybinds
-
-    Issue \e[0;32mcat /etc/issue\e[0m to show these messages again
+    Issue \e[0;32mcat /etc/issue\e[0m or \e[0;32magetty --show-issue\e[0m tto show these messages again
   '';
 
   nix.settings.auto-optimise-store = true;

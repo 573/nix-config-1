@@ -102,6 +102,11 @@
     services.open-webui.enable = true;
   */
 
+  console.enable = lib.mkForce true;
+  services.getty.helpLine = ''
+    \e[0;93mHello \o !\e[0m
+  '';
+
   # if resources are accessible only with gid 1000so be it have it here (ubuntu)
   # https://github.com/NixOS/nixpkgs/blob/nixos-23.11/nixos/modules/config/users-groups.nix#L662
   users.groups = {
