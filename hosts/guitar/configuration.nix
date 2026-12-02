@@ -43,6 +43,7 @@
     };
   };
 
+  # TODO https://faq.i3wm.org/question/1262/exiting-i3-without-mouse-click.1.html
   services.getty.helpLine = ''
     \e[0;93mReset password now, please !\e[0m
 
@@ -61,8 +62,10 @@
     See \e[0;32mhttps://i3wm.org/docs/refcard.html\e[0m for i3 keybinds:
     On \o modkey is bound to Win-Key, important keys are:
     - mod r :: Gui program launcher
+    - shift + mod r :: reload i3 config
     - mod d :: program launcher
     - mod b :: Browser
+    - shift + mod q :: close X window
     - shift + mod e :: exit i3wm
 
     Issue \e[0;32mcat /etc/issue\e[0m or \e[0;32magetty --show-issue\e[0m tto show these messages again

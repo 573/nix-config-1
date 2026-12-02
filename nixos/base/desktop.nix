@@ -88,6 +88,13 @@ in
               i3status
               i3lock
             ];
+	    # Shell commands executed just before i3 is started.
+	    # strings concatenated with "\n"
+	    extraSessionCommands = ''
+	    exec --no-startup-id qutebrowser
+	    exec --no-startup-id wezterm cli spawn -- agetty --show-issue
+	    '';
+
           };
 
           # Enable the XFCE Desktop Environment.
