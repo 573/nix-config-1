@@ -53,16 +53,17 @@
 
     You have many possibilities building the system flake.
     First, \e[0;32mnix build .#nixosConfigurations.guitar.config.system.build.toplevel -L --keep-going -vvv --show-trace --json\e[0m
-    and then \e[0;32msudo ./result/activate\e[0m and \e[0;32msudo ./result/bin/switch-to-configuration switch\e[0m
-    Second, \e[0;32mnixos-rebuild switch --use-remote-sudo --max-jobs 0 --flake .#guitar\e[0m
+    and then \e[0;32msudo ./result/bin/switch-to-configuration boot\e[0m and \e[0;32msudo ./result/activate\e[0m
+    Second, \e[0;32mnixos-rebuild boot --use-remote-sudo --max-jobs 0 --flake .#guitar\e[0m
     You may also look inside ./files/apps/setup.sh to see.
-    Third, ...
+    Third, \e[0;32mnix build .#nixosConfigurations.guitar.config.system.build.toplevel -L -v --show-trace --option abort-on-warn true --eval-store auto --store ssh-ng://root@eu.nixbuild.net --print-out-paths -v\e[0m combined with \e[0;32msudo nix copy --from ssh-ng://root@eu.nixbuild.net --no-check-sigs /nix/store/randomhash-nixos-system-guitar-versionsuffix -v\e[0m, \e[0;32msudo ./result/bin/switch-to-configuration boot\e[0m and \e[0;32msudo ./result/activate\e[0m
 
     See \e[0;32mhttps://i3wm.org/docs/refcard.html\e[0m for i3 keybinds:
     On \o modkey is bound to Win-Key, important keys are:
-    - mod e
-    - mod b
-    - mod q
+    - mod r :: Gui program launcher
+    - mod d :: program launcher
+    - mod b :: Browser
+    - shift + mod e :: exit i3wm
 
     Issue \e[0;32mcat /etc/issue\e[0m or \e[0;32magetty --show-issue\e[0m tto show these messages again
   '';
