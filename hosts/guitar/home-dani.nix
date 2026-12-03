@@ -54,5 +54,10 @@ in
     chromium.enable = true;
   };
 
+  xsession.windowManager.i3 = {
+    enable = true;
+    extraConfig = "include ~/.config/i3/config.d/*.conf";
+  };
+
   xdg.enable = true;
 }
