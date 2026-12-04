@@ -62,7 +62,7 @@ in
     # text, yo in this case, to the clipboard, accessible by xsel then
     #     read -e -i "yo" -r input && echo "$input" | xsel
     extraConfig = "include ~/.config/i3/config.d/*.conf";
-    startup = [
+    config.startup = [
       {
         # when this wezterm incantation is to be run on each $mod+shift+r rather use exec_always aka always=true; here
         # with just exec it only runs on first i3 start
