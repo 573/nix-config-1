@@ -56,7 +56,21 @@ in
 
   xsession.windowManager.i3 = {
     enable = true;
+    # i3 commands can be tested interactively, example:
+    #     i3 'exec "wezterm start -- bash -c \"agetty --show-issue; read\""'
+    # the read is to prevent bash from closing immediately again and could be enhanced to put a portion of
+    # text, yo in this case, to the clipboard, accessible by xsel then
+    #     read -e -i "yo" -r input && echo "$input" | xsel
     extraConfig = "include ~/.config/i3/config.d/*.conf";
+    startup = [
+      {
+        # when this wezterm incantation is to be run on each $mod+shift+r rather use exec_always aka always=true; here
+        # with just exec it only runs on first i3 start
+        # also, wezterm cli spawn would only work if at least wezterm window was open already, thus wezterm start used here
+        command = "wezterm start -- bash -lc 'agetty --show-issue; read'";
+        always = false;
+      }
+    ];
   };
 
   xdg.enable = true;
